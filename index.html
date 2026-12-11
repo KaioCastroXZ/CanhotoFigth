@@ -1,43 +1,35 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0e0c0b" />
   <title>Canhoto Fight | Academia de Boxe e Muay Thai em Goiânia</title>
-  <meta name="description" content="Canhoto Fight — academia de Boxe e Muay Thai no Setor Sudoeste, Goiânia. Fundada pelo Campeão Brasileiro Laysson Canhoto. Aulas para iniciantes, condicionamento e formação de atletas." />
-
-  <!-- Open Graph / redes sociais -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Canhoto Fight | Boxe e Muay Thai em Goiânia" />
-  <meta property="og:description" content="Fundada pelo Campeão Brasileiro Laysson Canhoto. Aulas para iniciantes, condicionamento e formação de atletas em Goiânia." />
-  <meta property="og:image" content="imagens/logo.jpg" />
-  <meta property="og:locale" content="pt_BR" />
-
-  <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg?v=3" />
-  <link rel="apple-touch-icon" href="imagens/logo.jpg" />
-
-  <!-- Troque pelo endereço definitivo do site assim que ele estiver no ar -->
+  <meta name="description" content="Academia de Boxe e Muay Thai no Setor Sudoeste, Goiânia. Aulas com o Campeão Brasileiro Laysson Canhoto, cartel profissional 6-0. Primeira aula experimental grátis." />
   <link rel="canonical" href="https://www.canhotofight.com.br/" />
-
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Canhoto Fight | Treine com um campeão brasileiro" />
+  <meta property="og:description" content="Boxe e Muay Thai no Setor Sudoeste, Goiânia. Primeira aula grátis." />
+  <meta property="og:url" content="https://www.canhotofight.com.br/" />
+  <meta property="og:image" content="https://www.canhotofight.com.br/assets/tour-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="imagens/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="imagens/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Manrope:wght@400;500;600;700&display=swap" />
+  <link rel="preload" as="image" href="assets/tour-poster.jpg" media="not all and (orientation: portrait) and (max-width: 1024px)" />
+  <link rel="preload" as="image" href="assets/tour-vert-poster.jpg" media="(orientation: portrait) and (max-width: 1024px)" />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Dados estruturados: ajuda o Google a entender que isto é uma academia,
-       com endereço, telefone e redes — melhora a chance de aparecer com
-       destaque no Google Maps e na busca local. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
     "name": "Canhoto Fight",
-    "image": "https://www.canhotofight.com.br/imagens/logo.jpg",
     "url": "https://www.canhotofight.com.br/",
-    "telephone": "+5562991273271",
-    "priceRange": "$$",
-    "foundingDate": "2024",
+    "image": "https://www.canhotofight.com.br/assets/tour-poster.jpg",
+    "telephone": "+55 62 99127-3271",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Av. C-12, nº 134, Qd. 66, Lt. 13, Setor Sudoeste",
@@ -45,434 +37,377 @@
       "addressRegion": "GO",
       "addressCountry": "BR"
     },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "55" },
     "sameAs": [
       "https://www.instagram.com/canhotofightacademia/",
+      "https://www.instagram.com/canhotofighter/",
       "https://www.youtube.com/@canhotofighter3456"
     ]
   }
   </script>
-
-  <!-- GOOGLE TAG MANAGER: quando você criar sua conta em tagmanager.google.com,
-       me passe o ID (formato GTM-XXXXXXX) que eu ativo o snippet oficial aqui.
-       GA4, Google Ads e Meta Pixel são configurados depois dentro do próprio
-       Tag Manager, sem precisar mexer neste arquivo de novo. -->
+  <!-- Google Tag Manager: cole aqui o código quando tiver -->
 </head>
-
-  <!-- quando o Tag Manager for ativado, a tag <noscript> dele entra aqui, logo após <body> -->
 <body>
-  <!-- ============ TOPO / NAVEGAÇÃO ============ -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Canhoto Fight, início">
-      <span class="brand-mark">CF</span>
-      <span>CANHOTO<br /><strong>FIGHT</strong></span>
+      <span class="brand-mark" aria-hidden="true">CF</span>
+      <span class="brand-name">CANHOTO FIGHT</span>
     </a>
-    <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
-    <nav class="nav" id="menu" aria-label="Navegação principal">
-      <a href="#academia">A academia</a>
-      <a href="#fundador">Fundador</a>
-      <a href="#treinos">Treinos</a>
+    <nav id="menu" class="nav" aria-label="Principal">
+      <a href="#campeao">O campeão</a>
+      <a href="#modalidades">Modalidades</a>
       <a href="#horarios">Horários</a>
-      <a href="#curso">Curso</a>
-      <a href="#youtube">YouTube</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="button button-small header-cta" href="#contato">Agendar aula</a>
+    <a class="topbar-cta" data-wa href="#contato">Aula grátis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio">
-      <div class="hero-bg">
-        <img src="imagens/laysson-ring-filho.jpg" alt="Laysson Canhoto comemorando vitória no ringue com o filho" loading="eager" />
-        <div class="hero-bg-overlay"></div>
-      </div>
-      <div class="hero-content">
-        <div class="badge-pill"><span class="badge-dot"></span> BOXE E MUAY THAI · GOIÂNIA - GO</div>
-        <h1>TREINE COMO<br />QUEM VIVE<br /><em>O RINGUE.</em></h1>
-        <p class="hero-text">Fundada em Goiânia pelo Campeão Brasileiro <strong>Laysson Canhoto</strong>, a Canhoto Fight prepara iniciantes, alunos e atletas para evoluírem dentro e fora do ringue.</p>
-        <div class="hero-actions">
-          <a class="button button-lg" href="https://wa.me/5562991273271?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental." target="_blank" rel="noopener">Agendar aula experimental <span>→</span></a>
-          <a class="button button-outline button-lg" href="https://wa.me/5562991273271?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20na%20Canhoto%20Fight." target="_blank" rel="noopener">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.4-4.1A8 8 0 1 1 8.3 20L3 21Z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>
-            Falar no WhatsApp
-          </a>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-label="Apresentação">
+      <div class="hero-stage">
+        <div class="hero-frame">
+          <picture>
+            <source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/tour-vert-poster.jpg" />
+            <img class="hero-poster" src="assets/tour-poster.jpg" alt="Entrada da academia Canhoto Fight, com o teto de neon verde e o ringue ao fundo" fetchpriority="high" />
+          </picture>
+          <video class="hero-video" muted playsinline preload="none" aria-hidden="true"></video>
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-vignette" aria-hidden="true"></div>
         </div>
-        <p class="hero-disclaimer">Não precisa ter experiência para começar.</p>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-bars" aria-hidden="true"><i></i><i></i></div>
+        <ol class="hero-chapters" aria-hidden="true">
+          <li>Entrada</li><li>A academia</li><li>O professor</li><li>Para você</li><li>Aula grátis</li>
+        </ol>
 
-        <div class="hero-stats">
-          <div class="hero-stat"><span>Fundada</span><b>2024</b></div>
-          <div class="hero-stat"><span>Campeão</span><b>Brasileiro</b></div>
-          <div class="hero-stat"><span>Google</span><b>4,8 ★</b></div>
-          <div class="hero-stat"><span>Cidade</span><b>Goiânia</b></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FAIXA DE ESTATÍSTICAS ============ -->
-    <section class="stats-strip" aria-label="Conquistas da Canhoto Fight">
-      <div class="stats-strip-grid">
-        <div class="stat-chip">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 1.5 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-1.5 4-4 4"/></svg>
+        <div class="cap cap-1" data-from="0" data-to="3.2" data-first>
+          <p class="eyebrow">Boxe e Muay Thai · Setor Sudoeste, Goiânia</p>
+          <h1>Treine onde campeões são <em>formados.</em></h1>
+          <p class="lead">Aulas com Laysson Canhoto, campeão brasileiro e atleta profissional invicto. Sua primeira aula é por nossa conta.</p>
+          <div class="cta-row">
+            <a class="btn btn-red" data-wa href="#contato">Agendar aula grátis</a>
+            <a class="btn btn-ghost" href="#horarios">Ver horários</a>
           </div>
-          <div><b>01</b><span>Campeão Brasileiro</span></div>
+          <p class="scroll-hint" aria-hidden="true">Role para entrar</p>
         </div>
-        <div class="stat-chip">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 1.5 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-1.5 4-4 4"/></svg>
+
+        <div class="cap cap-side cap-2" data-from="6" data-to="11" aria-hidden="true">
+          <p class="cap-kicker">01 · A academia</p>
+          <p class="cap-title">Estrutura completa de luta, no coração do Setor Sudoeste.</p>
+        </div>
+        <div class="cap cap-side cap-right cap-3" data-from="15" data-to="21" aria-hidden="true">
+          <p class="cap-kicker">02 · O professor</p>
+          <p class="cap-title">Quem te corrige é campeão brasileiro. Cartel profissional <span class="hl">6-0</span>.</p>
+        </div>
+        <div class="cap cap-side cap-4" data-from="24.5" data-to="30" aria-hidden="true">
+          <p class="cap-kicker">03 · Para você</p>
+          <p class="cap-title">Do primeiro soco ao primeiro título. Iniciante aqui é bem-vindo.</p>
+        </div>
+        <div class="cap cap-end cap-5" data-from="36.5" data-to="99" aria-hidden="true">
+          <p class="cap-title big">Sua primeira aula é grátis.</p>
+          <div class="cta-row">
+            <a class="btn btn-red" data-wa href="#contato" tabindex="-1">Chamar no WhatsApp</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener" tabindex="-1">Ver Instagram</a>
           </div>
-          <div><b>02</b><span>Campeões Centro-Oeste</span></div>
         </div>
-        <div class="stat-chip">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7c.2.4.6.7 1 .8l5.2.7a.5.5 0 0 1 .3.9l-3.7 3.6c-.3.3-.5.8-.4 1.3l.9 5.1a.5.5 0 0 1-.7.6l-4.6-2.4a1.2 1.2 0 0 0-1.1 0l-4.6 2.4a.5.5 0 0 1-.7-.6l.9-5.1c.1-.5-.1-1-.4-1.3L2.2 9.4a.5.5 0 0 1 .3-.9l5.2-.7c.5-.1.9-.4 1-.8Z"/></svg>
+
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
+        <div class="hero-loader" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Números">
+      <div class="wrap proof-grid">
+        <div class="proof-item reveal"><strong>6-0</strong><span>Cartel profissional invicto</span></div>
+        <div class="proof-item reveal"><strong>#5</strong><span>No ranking brasileiro</span></div>
+        <div class="proof-item reveal"><strong>4,9<small>★</small></strong><span>55 avaliações no Google</span></div>
+        <div class="proof-item reveal"><strong>3</strong><span>Campeões formados: 1 brasileiro, 2 do Centro-Oeste</span></div>
+      </div>
+    </section>
+
+    <section class="champ" id="campeao">
+      <div class="wrap champ-grid">
+        <div class="champ-media reveal">
+          <video class="champ-video" src="assets/laysson-treino.mp4" poster="assets/laysson-treino-poster.jpg" muted loop playsinline preload="none" aria-label="Laysson Canhoto treinando"></video>
+          <button class="sound-btn" type="button" aria-pressed="false">Ativar som</button>
+        </div>
+        <div class="champ-copy">
+          <p class="eyebrow reveal">O professor</p>
+          <h2 class="reveal">Laysson “Canhoto” Martins de Morais</h2>
+          <p class="reveal">Campeão brasileiro de boxe e atleta profissional invicto. Na Canhoto Fight, ele mesmo dá as aulas e corrige cada aluno, do iniciante a quem quer competir. Já formou campeões brasileiro e do Centro-Oeste.</p>
+          <dl class="champ-stats reveal">
+            <div><dt>Cartel</dt><dd>6-0</dd></div>
+            <div><dt>Ranking</dt><dd>#5 Brasil</dd></div>
+            <div><dt>Categoria</dt><dd>Peso médio</dd></div>
+            <div><dt>Base</dt><dd>Canhoto</dd></div>
+          </dl>
+          <figure class="champ-photo reveal">
+            <img src="imagens/laysson-ring-filho.jpg" alt="Laysson Canhoto no ringue com o filho" loading="lazy" />
+          </figure>
+          <p class="champ-links reveal">
+            <a href="https://www.instagram.com/canhotofighter/" target="_blank" rel="noopener">@canhotofighter</a>
+            <a href="https://boxrec.com/en/box-pro/1271801" target="_blank" rel="noopener">Cartel no BoxRec</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="luta" id="luta">
+      <div class="wrap luta-grid">
+        <div class="luta-copy">
+          <p class="eyebrow reveal">Última luta profissional</p>
+          <h2 class="reveal">Veja o campeão <em>em ação.</em></h2>
+          <p class="reveal">Os melhores momentos da última luta profissional do Laysson, com a narração da transmissão. É ele quem vai corrigir o seu treino.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-red" data-wa href="#contato">Quero treinar com ele</a>
+            <a class="btn btn-ghost" href="https://boxrec.com/en/box-pro/1271801" target="_blank" rel="noopener">Cartel no BoxRec ↗</a>
           </div>
-          <div><b>4,8</b><span>Nota no Google</span></div>
         </div>
-        <div class="stat-chip">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-          </div>
-          <div><b>5-0-0</b><span>Cartel profissional</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ A ACADEMIA ============ -->
-    <section class="intro" id="academia">
-      <div class="section-label">01 / A ACADEMIA</div>
-      <div class="intro-headline">
-        <p class="eyebrow"><span></span> A ACADEMIA</p>
-        <h2>MAIS QUE UMA ACADEMIA.<br /><em>UMA ESCOLA DE BOXE.</em></h2>
-      </div>
-      <p class="intro-copy">A Canhoto Fight nasceu em Goiânia com uma missão clara: tornar o boxe e o Muay Thai acessíveis para quem deseja começar, e oferecer estrutura, técnica e acompanhamento para quem quer chegar mais longe. Aqui, cada aluno é incentivado a superar seus próprios limites.</p>
-      <div class="intro-tags">
-        <span class="tag-pill">Técnica</span>
-        <span class="tag-pill">Disciplina</span>
-        <span class="tag-pill">Condicionamento</span>
-        <span class="tag-pill">Comunidade</span>
-        <span class="tag-pill">Evolução</span>
-      </div>
-      <div class="intro-video">
-        <video controls preload="metadata" playsinline poster="imagens/poster-academia.jpg">
-          <source src="imagens/canhoto-fight-video-1.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </section>
-
-    <!-- ============ PARA QUEM É ============ -->
-    <section class="audience">
-      <div class="audience-head">
-        <p class="eyebrow"><span></span> PARA QUEM É</p>
-        <h2>A CANHOTO FIGHT<br /><em>É PARA VOCÊ.</em></h2>
-        <p class="audience-intro">Iniciantes, atletas e todos que querem transformar o corpo, a mente e a rotina através da luta.</p>
-      </div>
-      <div class="audience-grid">
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></div>
-          <h3>Nunca treinou</h3>
-          <p>Comece do zero com acompanhamento próximo e didático.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.6-3.7.6.6 0 0 0 .8 0A5.5 5.5 0 0 1 22 9.5c0 2.3-1.5 4-3 5.5l-5.5 5.3a2 2 0 0 1-3 0L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg></div>
-          <h3>Quer emagrecer</h3>
-          <p>Treino intenso e completo para queima calórica real.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/><circle cx="4.5" cy="4.5" r="2"/><circle cx="19.5" cy="4.5" r="2"/><circle cx="4.5" cy="19.5" r="2"/><circle cx="19.5" cy="19.5" r="2"/></svg></div>
-          <h3>Condicionamento</h3>
-          <p>Força, resistência, agilidade e coordenação.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/></svg></div>
-          <h3>Defesa pessoal</h3>
-          <p>Fundamentos aplicados com segurança e método.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 1.5 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-1.5 4-4 4"/></svg></div>
-          <h3>Quer competir</h3>
-          <p>Estrutura e experiência para formar atletas.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-          <h3>Melhorar técnica</h3>
-          <p>Correção detalhada e evolução progressiva.</p>
+        <div class="luta-media reveal">
+          <video class="luta-video" muted loop playsinline preload="none" poster="assets/luta-titulo-poster.jpg" aria-label="Melhores momentos da última luta profissional de Laysson Canhoto, com narração">
+            <source src="assets/luta-titulo.mp4" type="video/mp4" />
+          </video>
+          <button class="luta-play" type="button"><span aria-hidden="true">▶</span> Assistir com som</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ TREINOS ============ -->
-    <section class="training" id="treinos">
-      <div class="training-heading">
-        <p class="eyebrow"><span></span> ESCOLHA SEU DESAFIO</p>
-        <h2>TREINOS PARA<br /><em>ENTRAR EM AÇÃO.</em></h2>
-      </div>
-      <div class="cards">
-        <a class="card card-featured" href="#horarios" aria-label="Boxe para todos — ver horários">
-          <span class="card-index">01</span>
-          <div class="icon">✦</div>
-          <h3>BOXE<br />PARA TODOS</h3>
-          <p>Aprenda fundamentos, movimentos e defesa no seu ritmo.</p>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="card" href="#horarios" aria-label="Muay Thai — ver horários">
-          <span class="card-index">02</span>
-          <div class="icon">◒</div>
-          <h3>MUAY<br />THAI</h3>
-          <p>Potência, técnica e preparo em uma arte marcial completa.</p>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="card" href="#contato" aria-label="Treino de campeões — falar sobre">
-          <span class="card-index">03</span>
-          <div class="icon">♛</div>
-          <h3>TREINO DE<br />CAMPEÕES</h3>
-          <p>Venha fazer parte de uma equipe que busca evolução todos os dias.</p>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ FUNDADOR ============ -->
-    <section class="laysson" id="fundador">
-      <div class="laysson-identity">
-        <div class="laysson-collage">
-          <img class="laysson-photo" src="imagens/laysson-familia-ringue.jpg" alt="Laysson Canhoto comemorando com a família no ringue" />
-          <div class="laysson-badge"><b>CB</b><span>Campeão<br />Brasileiro</span></div>
+    <section class="mods" id="modalidades">
+      <div class="wrap">
+        <p class="eyebrow reveal">Modalidades</p>
+        <h2 class="reveal">Duas artes. Um padrão de campeão.</h2>
+        <div class="mod-grid">
+          <article class="mod reveal">
+            <img src="assets/mod-boxe.jpg" alt="Aula de boxe na Canhoto Fight" loading="lazy" />
+            <div class="mod-body">
+              <h3>Boxe</h3>
+              <p>Base, guarda, esquiva e combinações. Turmas de manhã, à tarde e à noite, de segunda a sábado.</p>
+              <a class="mod-link" href="#horarios" data-tab="boxe">Ver horários de Boxe →</a>
+            </div>
+          </article>
+          <article class="mod reveal">
+            <img src="assets/mod-muay.jpg" alt="Treino de Muay Thai" loading="lazy" />
+            <div class="mod-body">
+              <h3>Muay Thai</h3>
+              <p>Socos, chutes, joelhadas e cotoveladas. Condicionamento forte e técnica desde a primeira aula.</p>
+              <a class="mod-link" href="#horarios" data-tab="muay">Ver horários de Muay Thai →</a>
+            </div>
+          </article>
         </div>
-        <div class="laysson-title">
-          <p class="eyebrow"><span></span> O FUNDADOR</p>
-          <h2>FUNDADA POR QUEM<br /><em>VIVE O BOXE.</em></h2>
-        </div>
-      </div>
-
-      <div class="laysson-copy">
-        <p>A Canhoto Fight foi fundada pelo Campeão Brasileiro <strong>Laysson Canhoto</strong>. Sua experiência dentro do ringue, sua disciplina como atleta e sua vivência no esporte deram origem a uma academia preparada para ensinar desde os primeiros movimentos até o desenvolvimento de atletas de alto nível.</p>
-
-        <ul class="check-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Campeão Brasileiro profissional</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Fundador da Canhoto Fight</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Cartel profissional 5-0-0</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Estilo canhoto (southpaw)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> #05 do ranking nacional</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Formação de novos campeões</li>
+        <ul class="who-list">
+          <li class="reveal"><strong>Nunca treinou?</strong><span>A aula começa do zero, no seu ritmo.</span></li>
+          <li class="reveal"><strong>Quer emagrecer?</strong><span>Treino intenso que queima e não cansa a cabeça.</span></li>
+          <li class="reveal"><strong>Quer competir?</strong><span>Preparação com quem compete e vence.</span></li>
+          <li class="reveal"><strong>Quer confiança?</strong><span>Defesa pessoal e disciplina que vão além do ringue.</span></li>
         </ul>
+      </div>
+    </section>
 
-        <div class="fighter-profile">
-          <p>PERFIL ESPORTIVO</p>
-          <div><span>Nome completo</span><b>Laysson Martins de Morais</b></div>
-          <div><span>Apelido</span><b>Canhoto</b></div>
-          <div><span>Cartel profissional</span><b>5 - 0 - 0</b></div>
-          <div><span>Sequência atual</span><b>5 vitórias</b></div>
-          <div><span>Altura / alcance</span><b>171 cm / 176 cm</b></div>
-          <div><span>Nascido em</span><b>Gurupi, Tocantins</b></div>
-          <div><span>Representa</span><b>Goiás, Brasil</b></div>
-          <div><span>Categoria</span><b>Peso médio</b></div>
-          <div><span>Idade</span><b>33 anos</b></div>
-          <div><span>Rounds profissionais</span><b>30 rounds</b></div>
+    <section class="sched" id="horarios">
+      <div class="wrap">
+        <p class="eyebrow reveal">Horários</p>
+        <h2 class="reveal">Escolha sua turma.</h2>
+        <p class="next" aria-live="polite" hidden><span class="dot" aria-hidden="true"></span><span class="next-text"></span></p>
+        <div class="tabs" role="tablist" aria-label="Modalidade">
+          <button id="tab-boxe" type="button" role="tab" data-mod="boxe" aria-selected="true" aria-controls="panel-sched">Boxe</button>
+          <button id="tab-muay" type="button" role="tab" data-mod="muay" aria-selected="false" aria-controls="panel-sched" tabindex="-1">Muay Thai</button>
         </div>
-
-        <div class="laysson-links">
-          <a href="https://www.instagram.com/canhotofighter/" target="_blank" rel="noopener" class="text-link">
-            <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4Z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
-            @canhotofighter <span>→</span>
-          </a>
-          <a href="https://boxrec.com/en/box-pro/1271801" target="_blank" rel="noopener" class="text-link">Ver cartel no BoxRec <span>↗</span></a>
+        <div class="week" id="panel-sched" role="tabpanel" aria-labelledby="tab-boxe"></div>
+        <noscript><p>Boxe: seg, qua e sex 06h, 09h30, 17h, 18h, 19h. Ter e qui 18h, 19h, 20h. Sáb 09h. Muay Thai: seg e qua 18h e 20h, sex 18h.</p></noscript>
+        <div class="sched-cta">
+          <p>Toque num horário e mande a mensagem pronta.</p>
+          <a id="sched-wa" class="btn btn-red" data-wa href="#contato">Agendar aula grátis</a>
         </div>
       </div>
+    </section>
 
-      <div class="laysson-video">
-        <video controls preload="metadata" playsinline poster="imagens/poster-fundador.jpg">
-          <source src="imagens/canhoto-fight-video-2.mp4" type="video/mp4" />
+    <section class="reviews" id="avaliacoes">
+      <div class="wrap">
+        <p class="eyebrow reveal">Avaliações no Google</p>
+        <h2 class="reveal"><span class="score">4,9</span> de quem treina aqui.</h2>
+        <div class="review-track" tabindex="0" aria-label="Avaliações de alunos">
+          <figure class="review">
+            <blockquote>Ter um campeão brasileiro te dando aula é muito gratificante e uma imensa oportunidade de melhorar o seu boxe.</blockquote>
+            <figcaption><span>Kayke Tomazini</span><span class="stars" aria-label="5 estrelas">★★★★★</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>Professores ótimos e que ensinam tudo do começo direitinho.</blockquote>
+            <figcaption><span>Lediene Holanda</span><span class="stars" aria-label="5 estrelas">★★★★★</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>Ótima academia pra quem ama boxe, seja amador ou profissional. Foco em fundamentos e técnicas essenciais.</blockquote>
+            <figcaption><span>Álif Pamponet</span><span class="stars" aria-label="5 estrelas">★★★★★</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>Professores capacitados e atenciosos, excelente estrutura física. Meu filho treina lá, sou muito satisfeito.</blockquote>
+            <figcaption><span>Ricardo Cesar</span><span class="stars" aria-label="5 estrelas">★★★★★</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>A melhor academia de Goiás! Local acolhedor e de respeito mútuo entre todos.</blockquote>
+            <figcaption><span>Lucas Lemos Lisboa</span><span class="stars" aria-label="5 estrelas">★★★★★</span></figcaption>
+          </figure>
+        </div>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Canhoto+Fight+Goi%C3%A2nia" target="_blank" rel="noopener">Ver as 55 avaliações no Google ↗</a>
+      </div>
+    </section>
+
+    <section class="galeria" id="galeria">
+      <div class="wrap">
+        <p class="eyebrow reveal">Galeria dos alunos</p>
+        <h2 class="reveal">Quem treina aqui, evolui.</h2>
+        <p class="gal-lead reveal">Aula, sparring, luta e pódio. Tudo isso acontece no mesmo tatame, com gente que começou do zero.</p>
+        <div class="gal-grid">
+          <figure class="gal-item reveal tall"><img src="assets/galeria/aulao.jpg" alt="Turma treinando Boxe em frente aos espelhos da academia" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal"><img src="assets/galeria/vitoria.jpg" alt="Aluno de preto com o braço erguido pelo árbitro após vencer a luta" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal tall"><img src="assets/galeria/aluna.jpg" alt="Aluna socando o saco de pancadas da Canhoto Fight" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal"><img src="assets/galeria/equipe.jpg" alt="Equipe Canhoto Fight reunida para foto" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal tall"><img src="assets/galeria/ringue.jpg" alt="Sparring no ringue entre atleta de azul e atleta de vermelho" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal tall"><img src="assets/galeria/medalhas.jpg" alt="Medalhas de fita verde do Sparring Day" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal"><img src="assets/galeria/nathan.jpg" alt="Atleta de vermelho nas cordas do ringue" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal tall"><img src="assets/galeria/reinan.jpg" alt="Atleta com a bandeira do Brasil e medalha no peito" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal tall"><img src="assets/galeria/turma.jpg" alt="Alunos chutando os sacos de pancada durante a aula" loading="lazy" decoding="async" /></figure>
+          <figure class="gal-item reveal"><img src="assets/galeria/welliton.jpg" alt="Atleta de azul comemorando a vitória com o braço erguido" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div class="cta-row gal-cta reveal">
+          <a class="btn btn-red" data-wa href="#contato">Quero fazer parte</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener">Ver mais no Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <div class="wrap narrow">
+        <p class="eyebrow reveal">Dúvidas</p>
+        <h2 class="reveal">Antes da primeira aula.</h2>
+        <details class="reveal"><summary>Preciso ter experiência?</summary><p>Não. A maioria dos alunos começou do zero. A aula se adapta ao seu nível.</p></details>
+        <details class="reveal"><summary>A aula experimental é grátis mesmo?</summary><p>Sim. Chame no WhatsApp, escolha o horário e venha. Sem compromisso.</p></details>
+        <details class="reveal"><summary>O que eu preciso levar?</summary><p>Roupa confortável, garrafa de água e toalha. Se não tiver luva, a academia empresta na primeira aula.</p></details>
+        <details class="reveal"><summary>Vou ter que lutar no primeiro dia?</summary><p>Não. Luta e sparring só quando você quiser e estiver pronto.</p></details>
+        <details class="reveal"><summary>Mulheres treinam aí?</summary><p>Sim, e são muito bem-vindas. O ambiente é de respeito entre todos.</p></details>
+        <details class="reveal"><summary>Onde fica?</summary><p>Av. C-12, nº 134, Qd. 66, Lt. 13, Setor Sudoeste, Goiânia, GO.</p></details>
+      </div>
+    </section>
+
+    <a class="ticker" data-wa href="#contato" aria-label="Agendar aula experimental grátis pelo WhatsApp">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Aula experimental grátis</span><i>✦</i><span>Boxe</span><i>✦</i><span>Muay Thai</span><i>✦</i><span>Treine com um campeão brasileiro</span><i>✦</i>
+        <span>Aula experimental grátis</span><i>✦</i><span>Boxe</span><i>✦</i><span>Muay Thai</span><i>✦</i><span>Treine com um campeão brasileiro</span><i>✦</i>
+      </div>
+    </a>
+
+    <section class="final" id="contato">
+      <img class="final-bg" src="imagens/laysson-familia-ringue.jpg" alt="" loading="lazy" />
+      <div class="final-scrim" aria-hidden="true"></div>
+      <div class="wrap final-inner">
+        <h2 class="reveal">O primeiro round é por nossa conta.</h2>
+        <p class="reveal">Mande uma mensagem, escolha o horário e venha treinar com um campeão.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-red btn-lg" data-wa href="#contato">Agendar pelo WhatsApp</a>
+          <a class="btn btn-ghost btn-lg" href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener">Falar no Instagram</a>
+        </div>
+        <address class="reveal">
+          Av. C-12, nº 134, Qd. 66, Lt. 13, Setor Sudoeste, Goiânia, GO<br />
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener">Google Maps ↗</a>
+          <a href="https://waze.com/ul?q=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO&navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
+        </address>
+      </div>
+    </section>
+
+    <section class="estrutura" id="estrutura">
+      <div class="estrutura-media">
+        <video class="estrutura-video" muted loop playsinline preload="none" poster="assets/estrutura-poster.jpg" aria-label="Passeio por dentro da academia Canhoto Fight: ringues, sacos de pancada e área de treino">
+          <source src="assets/estrutura.mp4" type="video/mp4" />
         </video>
       </div>
-    </section>
-
-    <!-- ============ BENEFÍCIOS ============ -->
-    <section class="benefits">
-      <div class="benefits-head">
-        <p class="eyebrow"><span></span> BENEFÍCIOS</p>
-        <h2>A LUTA TRANSFORMA MUITO<br /><em>ALÉM DO CORPO.</em></h2>
-      </div>
-      <div class="benefits-grid">
-        <div class="benefit-cell">
-          <span class="benefit-index">01</span>
-          <h3>Aptidão cardiovascular</h3>
-          <p>Fortalece o coração e os pulmões, aumentando a disposição para o dia a dia.</p>
-        </div>
-        <div class="benefit-cell">
-          <span class="benefit-index">02</span>
-          <h3>Queima de calorias</h3>
-          <p>Treino intenso e completo para controle de peso e composição corporal.</p>
-        </div>
-        <div class="benefit-cell">
-          <span class="benefit-index">03</span>
-          <h3>Redução do estresse</h3>
-          <p>Libera tensões acumuladas e proporciona alívio e bem-estar mental.</p>
-        </div>
-        <div class="benefit-cell">
-          <span class="benefit-index">04</span>
-          <h3>Confiança e disciplina</h3>
-          <p>A evolução técnica desenvolve foco, autocontrole e segurança.</p>
-        </div>
-        <div class="benefit-cell">
-          <span class="benefit-index">05</span>
-          <h3>Condicionamento completo</h3>
-          <p>Trabalha força, velocidade, resistência, coordenação e agilidade.</p>
-        </div>
-        <div class="benefit-cell">
-          <span class="benefit-index">06</span>
-          <h3>Comunidade</h3>
-          <p>Uma equipe que treina, evolui e comemora vitórias junto com você.</p>
-        </div>
+      <div class="wrap estrutura-copy">
+        <p class="eyebrow reveal">Estrutura</p>
+        <h2 class="reveal">Espaço de verdade para treinar sério.</h2>
+        <ul class="estrutura-list reveal">
+          <li>Ringues para treino e sparring</li>
+          <li>Área de sacos de pancada</li>
+          <li>Galpão amplo e bem iluminado</li>
+          <li>Espaço com mesas para a família esperar</li>
+        </ul>
+        <a class="btn btn-red reveal" data-wa href="#contato">Conhecer pessoalmente</a>
       </div>
     </section>
 
-    <!-- ============ AVALIAÇÕES ============ -->
-    <section class="reviews">
-      <div class="reviews-side">
-        <p class="eyebrow"><span></span> AVALIAÇÕES</p>
-        <h2>QUEM TREINA,<br /><em>RECOMENDA.</em></h2>
-        <div class="reviews-card">
-          <div class="reviews-score">
-            <b>4,8</b>
-            <div class="reviews-stars" aria-hidden="true">★★★★★</div>
+    <section class="local" id="localizacao">
+      <div class="wrap local-grid">
+        <div class="local-info">
+          <p class="eyebrow reveal">Onde treinar</p>
+          <h2 class="reveal">Fica fácil chegar.</h2>
+          <address class="reveal">Av. C-12, nº 134, Qd. 66, Lt. 13<br />Setor Sudoeste, Goiânia, GO</address>
+          <div class="local-btns reveal">
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>
+            <a class="btn btn-ghost" href="https://waze.com/ul?q=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO&navigate=yes" target="_blank" rel="noopener">Abrir no Waze ↗</a>
           </div>
-          <p>23 avaliações no Google</p>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Canhoto+Fight+Goi%C3%A2nia" target="_blank" rel="noopener">Ver no Google <span>↗</span></a>
         </div>
-      </div>
-      <div class="reviews-grid">
-        <div class="review-cell">
-          <div class="review-stars" aria-hidden="true">★★★★★</div>
-          <p>"Ambiente incrível, professores atenciosos e treino intenso. Recomendo demais para quem quer começar no boxe."</p>
-          <span>Aluno Canhoto Fight</span>
-        </div>
-        <div class="review-cell">
-          <div class="review-stars" aria-hidden="true">★★★★★</div>
-          <p>"Estrutura de primeira e turma acolhedora. Evoluí muito nos primeiros meses."</p>
-          <span>Aluno Canhoto Fight</span>
-        </div>
-        <div class="review-cell">
-          <div class="review-stars" aria-hidden="true">★★★★★</div>
-          <p>"O Canhoto é um professor completo. Técnica, disciplina e energia contagiante."</p>
-          <span>Aluno Canhoto Fight</span>
-        </div>
-        <div class="review-cell">
-          <div class="review-stars" aria-hidden="true">★★★★★</div>
-          <p>"Fui pra fazer aula experimental e não saí mais. Vale cada centavo."</p>
-          <span>Aluno Canhoto Fight</span>
+        <div class="local-map reveal">
+          <iframe title="Mapa da Canhoto Fight Academia" src="https://www.google.com/maps?q=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <!-- ============ HORÁRIOS ============ -->
-    <section class="schedule" id="horarios">
-      <p class="eyebrow"><span></span> ORGANIZE SUA ROTINA</p>
-      <h2>SEU ROUND<br /><em>COMEÇA AGORA.</em></h2>
-      <div class="schedule-grid">
-        <div><b>BOXE · SEGUNDA</b><span>06h · 09h30 · 17h · 18h · 19h</span></div>
-        <div><b>BOXE · TERÇA</b><span>18h · 19h · 20h</span></div>
-        <div><b>BOXE · QUARTA</b><span>06h · 09h30 · 17h · 18h · 19h · 20h</span></div>
-        <div><b>BOXE · QUINTA</b><span>18h · 19h · 20h</span></div>
-        <div><b>BOXE · SEXTA</b><span>06h · 09h30 · 17h · 18h · 19h</span></div>
-        <div><b>BOXE · SÁBADO</b><span>09h</span></div>
-        <div><b>MUAY THAI · SEGUNDA</b><span>18h · 20h</span></div>
-        <div><b>MUAY THAI · QUARTA</b><span>18h · 20h</span></div>
-        <div><b>MUAY THAI · SEXTA</b><span>18h</span></div>
-      </div>
-    </section>
-
-    <!-- ============ CURSO ONLINE ============ -->
     <section class="course" id="curso">
-      <div class="course-card">
-        <div class="course-info">
-          <span class="course-discount">50% OFF</span>
-          <h2>APRENDA OS<br /><em>FUNDAMENTOS</em> DO BOXE</h2>
-          <p>O curso online do Canhoto Fighter para quem quer compreender a base da modalidade, desenvolver técnica e dominar os principais fundamentos — no seu ritmo.</p>
-          <ul class="course-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Base técnica do boxe</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Guarda, deslocamento e defesa</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Golpes fundamentais</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Ideal para iniciantes</li>
-          </ul>
-          <div class="course-price">
-            <span class="price-old">De R$ 66</span>
-            <div class="price-now"><small>R$</small> 33</div>
+      <div class="wrap">
+        <div class="course-card reveal">
+          <img src="imagens/image-3.png" alt="Curso online de boxe" loading="lazy" />
+          <div>
+            <p class="eyebrow">Curso online</p>
+            <h3>Mora longe? Aprenda a base do Boxe em casa.</h3>
+            <p class="price"><s>R$ 66</s> <strong>R$ 33</strong></p>
+            <a class="btn btn-ghost" href="https://pay.kiwify.com.br/NvL1JeT" target="_blank" rel="noopener">Ver o curso</a>
           </div>
-          <a class="button" href="https://pay.kiwify.com.br/NvL1JeT" target="_blank" rel="noopener">Quero acessar o curso <span>→</span></a>
-        </div>
-        <div class="course-visual">
-          <img src="imagens/image-3.png" alt="Aluno da Canhoto Fight em treino de boxe" loading="lazy" />
-          <div class="course-tag"><span>CURSO</span><b>FUNDAMENTOS DO BOXE</b></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ YOUTUBE ============ -->
-    <section class="youtube" id="youtube">
-      <div class="youtube-head">
-        <p class="eyebrow"><span></span> NO YOUTUBE</p>
-        <h2>ACOMPANHE A<br /><em>CANHOTO FIGHT.</em></h2>
-        <p class="youtube-intro">Treinos, bastidores e lutas no canal oficial. Se inscreva para não perder nenhum round.</p>
-        <a class="button" href="https://www.youtube.com/@canhotofighter3456?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal <span>→</span></a>
-      </div>
-
-      <!-- Vídeos (Shorts) do canal. Para trocar, substitua o ID depois de "embed/"
-           pelo ID do Short. Ex.: youtube.com/shorts/ABC123  ->  o ID é ABC123 -->
-      <div class="youtube-grid">
-        <div class="yt-card">
-          <iframe src="https://www.youtube.com/embed/9Hn5JnXvTfA?rel=0" title="Canhoto Fight no YouTube — vídeo 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <section class="yt" id="youtube">
+      <div class="wrap">
+        <p class="eyebrow reveal">YouTube</p>
+        <h2 class="reveal">Aulas e lutas no canal.</h2>
+        <div class="yt-grid">
+          <button class="yt-card reveal" type="button" data-yt="9Hn5JnXvTfA" aria-label="Assistir vídeo 1"><img src="https://i.ytimg.com/vi/9Hn5JnXvTfA/hqdefault.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></button>
+          <button class="yt-card reveal" type="button" data-yt="lQHmCcsuxKc" aria-label="Assistir vídeo 2"><img src="https://i.ytimg.com/vi/lQHmCcsuxKc/hqdefault.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></button>
+          <button class="yt-card reveal" type="button" data-yt="SHsy87LFTHk" aria-label="Assistir vídeo 3"><img src="https://i.ytimg.com/vi/SHsy87LFTHk/hqdefault.jpg" alt="" loading="lazy" /><span class="play" aria-hidden="true"></span></button>
         </div>
-        <div class="yt-card">
-          <iframe src="https://www.youtube.com/embed/lQHmCcsuxKc?rel=0" title="Canhoto Fight no YouTube — vídeo 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="yt-card">
-          <iframe src="https://www.youtube.com/embed/SHsy87LFTHk?rel=0" title="Canhoto Fight no YouTube — vídeo 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTATO ============ -->
-    <section class="contact" id="contato">
-      <div class="contact-info">
-        <p class="eyebrow"><span></span> PRIMEIRO ROUND</p>
-        <h2>PRONTO PARA<br /><em>COMEÇAR?</em></h2>
-        <p class="contact-text">Av. C-12, nº 134 — Qd. 66, Lt. 13, Setor Sudoeste, Goiânia - GO. Agende sua aula e venha sentir a energia da Canhoto Fight.</p>
-        <div class="contact-actions">
-          <a class="button" href="https://wa.me/5562991273271?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20na%20Canhoto%20Fight." target="_blank" rel="noopener">Falar no WhatsApp <span>→</span></a>
-          <a class="text-link contact-link" href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
-        </div>
-      </div>
-
-      <div class="contact-map">
-        <iframe
-          title="Mapa da Canhoto Fight"
-          src="https://www.google.com/maps?q=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <div class="map-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener">Abrir no Google Maps <span>↗</span></a>
-          <a href="https://waze.com/ul?q=Av.%20C-12%2C%20134%2C%20Setor%20Sudoeste%2C%20Goi%C3%A2nia%20-%20GO&navigate=yes" target="_blank" rel="noopener">Abrir no Waze <span>↗</span></a>
-        </div>
+        <a class="text-link" href="https://www.youtube.com/@canhotofighter3456?sub_confirmation=1" target="_blank" rel="noopener">Inscrever no canal ↗</a>
       </div>
     </section>
   </main>
 
-  <!-- ============ RODAPÉ ============ -->
-  <footer>
-    <a class="brand" href="#inicio">
-      <span class="brand-mark">CF</span>
-      <span>CANHOTO<br /><strong>FIGHT</strong></span>
-    </a>
-    <p class="footer-links">
-      <a href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener">INSTAGRAM</a>
-      <a href="https://www.youtube.com/@canhotofighter3456" target="_blank" rel="noopener">YOUTUBE</a>
-      <span>BOXE · MUAY THAI</span>
-    </p>
-    <p class="footer-copy">© 2026 CANHOTO FIGHT</p>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">CANHOTO FIGHT</span>
+      <nav aria-label="Redes">
+        <a href="https://www.instagram.com/canhotofightacademia/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@canhotofighter3456" target="_blank" rel="noopener">YouTube</a>
+        <a data-wa href="#contato">WhatsApp</a>
+      </nav>
+      <p>© 2026 Canhoto Fight</p>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <a class="wa-float" data-wa href="#contato" aria-label="Agendar aula grátis pelo WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    <span>Aula grátis</span>
+  </a>
+
+  <div class="yt-modal" hidden role="dialog" aria-modal="true" aria-label="Vídeo do YouTube">
+    <button class="yt-close" type="button" aria-label="Fechar vídeo">×</button>
+    <div class="yt-frame"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+_backup/
+.claude/
+.git/
+abrir-site.bat
+imagens/*.exe
+imagens/*.msi
+imagens/client_secret_*.json
+imagens/App scope questionnaire.html
+imagens/App scope questionnaire_files/
+.env*
+.vercel
