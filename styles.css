@@ -207,13 +207,14 @@ section { position: relative; }
 /* modalidades */
 .mods { padding: clamp(5rem, 10vw, 8rem) 0; background: var(--bg-2); }
 .mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
-.mod { position: relative; border-radius: 16px; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end; isolation: isolate; }
-.mod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s var(--ease); }
-.mod::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(6, 17, 10, .97) 8%, rgba(6, 17, 10, .55) 45%, rgba(6, 17, 10, .05) 80%); }
+.mod { position: relative; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); isolation: isolate; }
+.mod-media { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+.mod-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .8s var(--ease); }
+.mod-media::after { content: ""; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(0deg, var(--bg) 0%, rgba(6, 17, 10, 0) 100%); pointer-events: none; }
 .mod::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; border: 1px solid rgba(238, 245, 234, .08); pointer-events: none; transition: border-color .4s var(--ease); }
 .mod:hover::before { border-color: rgba(185,255,24,.45); }
-.mod:hover img { transform: scale(1.04); }
-.mod-body { padding: 2rem; }
+.mod:hover .mod-media img { transform: scale(1.04); }
+.mod-body { padding: 1.2rem 2rem 2rem; }
 .mod-body p { color: #d2e0cf; }
 .mod-link { color: var(--accent-soft); font-weight: 700; text-decoration: none; }
 .who-list { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -361,7 +362,7 @@ section { position: relative; }
   .cap-side.on, .cap-right.on { transform: none; }
   .cap-1 .cta-row .btn { flex: 1 1 100%; }
   .mod-grid, .yt-grid { grid-template-columns: 1fr; }
-  .mod { min-height: 380px; }
+  .mod-body { padding: 1rem 1.4rem 1.6rem; }
   .who-list { grid-template-columns: 1fr; }
   .week { grid-template-columns: repeat(2, 1fr); }
   .course-card { grid-template-columns: 1fr; text-align: center; }
