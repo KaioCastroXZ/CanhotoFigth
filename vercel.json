@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "canhotofight.com.br" }],
+      "destination": "https://www.canhotofight.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "canhoto-figth.vercel.app" }],
+      "destination": "https://www.canhotofight.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "canhotofight.com.br" }],
       "destination": "https://www.canhotofight.com.br/:path*",
