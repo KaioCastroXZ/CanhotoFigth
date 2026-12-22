@@ -49,7 +49,7 @@
   const reduced = mq('(prefers-reduced-motion: reduce)').matches;
   const portrait = mq('(orientation: portrait) and (max-width: 1024px)').matches;
   const SRC = portrait ? 'assets/tour-vert.mp4' : 'assets/tour-1080.mp4';
-  const SRC_LEVE = portrait ? 'assets/tour-vert-leve.mp4' : 'assets/tour-leve.mp4';
+  const SRC_LEVE = portrait ? 'assets/tour-vert-media.mp4' : 'assets/tour-media.mp4';
   const chapters = $$('.hero-chapters li');
 
   const setCap = (cap, on) => {
@@ -78,8 +78,9 @@
     caps.forEach((c) => { const on = c.hasAttribute('data-first'); setCap(c, on); capState.set(c, on); });
     hero.classList.add('loading');
 
-    // Duas camadas do mesmo voo: a leve responde ao scroll quase de imediato e a
-    // versão em alta entra por cima, no mesmo ponto, quando termina de baixar.
+    // Duas camadas do mesmo voo: a leve (720p, já nítida) responde ao scroll quase de
+    // imediato, baixando só o trecho em uso, e a versão em alta entra por cima, no mesmo
+    // ponto, quando termina de baixar.
     const leveEl = document.createElement('video');
     leveEl.className = 'hero-video hero-video-leve';
     leveEl.muted = true;
@@ -141,6 +142,8 @@
       if (leveEl.duration && total >= leveEl.duration - 0.5) startAlta();
     });
     leveEl.addEventListener('error', startAlta);
+    // quem já baixou a alta nesta visita recarrega a página com ela vindo do cache
+    try { if (sessionStorage.getItem('tour-alta') === SRC) startAlta(); } catch (e) { /* sem armazenamento */ }
     leveEl.preload = 'auto';
     leveEl.src = SRC_LEVE;
     leveEl.load();
@@ -179,7 +182,10 @@
 
       fetch(SRC)
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-        .then((b) => { if (!alta.ok) { video.src = URL.createObjectURL(b); video.load(); } })
+        .then((b) => {
+          try { sessionStorage.setItem('tour-alta', SRC); } catch (e) { /* sem armazenamento */ }
+          if (!alta.ok) { video.src = URL.createObjectURL(b); video.load(); }
+        })
         .catch(() => { clearTimeout(watchdog); useSrc(); });
     }
 
