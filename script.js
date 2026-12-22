@@ -49,6 +49,7 @@
   const reduced = mq('(prefers-reduced-motion: reduce)').matches;
   const portrait = mq('(orientation: portrait) and (max-width: 1024px)').matches;
   const SRC = portrait ? 'assets/tour-vert.mp4' : 'assets/tour-1080.mp4';
+  const SRC_LEVE = portrait ? 'assets/tour-vert-leve.mp4' : 'assets/tour-leve.mp4';
   const chapters = $$('.hero-chapters li');
 
   const setCap = (cap, on) => {
@@ -72,52 +73,122 @@
     let target = 0;
     let shown = 0;
     let last = performance.now();
-    let seekBusy = false;
-    let pendingTime = null;
-    let ready = false;
     const capState = new Map();
 
     caps.forEach((c) => { const on = c.hasAttribute('data-first'); setCap(c, on); capState.set(c, on); });
     hero.classList.add('loading');
 
-    const markReady = () => {
-      if (ready) return;
-      ready = true;
-      duration = video.duration || 42;
+    // Duas camadas do mesmo voo: a leve responde ao scroll quase de imediato e a
+    // versão em alta entra por cima, no mesmo ponto, quando termina de baixar.
+    const leveEl = document.createElement('video');
+    leveEl.className = 'hero-video hero-video-leve';
+    leveEl.muted = true;
+    leveEl.playsInline = true;
+    leveEl.setAttribute('playsinline', '');
+    leveEl.setAttribute('aria-hidden', 'true');
+    video.before(leveEl);
+
+    let leve = createLayer(leveEl);
+    const alta = createLayer(video);
+
+    function createLayer(el) {
+      let busy = false;
+      let pending = null;
+      const layer = {
+        el,
+        ok: false,
+        seek(t) {
+          if (!layer.ok) return;
+          const clamped = Math.min(Math.max(t, 0), Math.max((el.duration || 42) - 0.05, 0));
+          if (busy) { pending = clamped; return; }
+          if (Math.abs(el.currentTime - clamped) < 0.01) return;
+          busy = true;
+          el.currentTime = clamped;
+        },
+      };
+      el.addEventListener('seeked', () => {
+        busy = false;
+        if (pending !== null) { const t = pending; pending = null; layer.seek(t); }
+      });
+      return layer;
+    }
+
+    const activate = (layer) => {
+      layer.ok = true;
       hero.classList.remove('loading');
-      video.classList.add('ready');
-      readScroll();
-      shown = target;
-      seek(shown);
+      if (!duration) {
+        duration = layer.el.duration || 42;
+        readScroll();
+        shown = target;
+      }
+      layer.seek(shown);
     };
 
-    const useSrc = () => {
-      if (ready) return;
-      video.preload = 'auto';
-      video.src = SRC;
-      video.load();
+    /* Versão leve: toca direto do servidor, sem esperar o arquivo inteiro */
+    let altaStarted = false;
+    const startAlta = () => {
+      if (altaStarted) return;
+      altaStarted = true;
+      clearTimeout(altaTimer);
+      loadAlta();
     };
+    const altaTimer = setTimeout(startAlta, 5000);
 
-    const watchdog = setTimeout(useSrc, 20000);
-    video.addEventListener('loadeddata', () => { clearTimeout(watchdog); markReady(); });
-
-    fetch(SRC)
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then((b) => { if (!ready) { video.src = URL.createObjectURL(b); video.load(); } })
-      .catch(() => { clearTimeout(watchdog); useSrc(); });
-
-    video.addEventListener('seeked', () => {
-      seekBusy = false;
-      if (pendingTime !== null) { const t = pendingTime; pendingTime = null; seek(t); }
+    leveEl.addEventListener('loadeddata', () => { if (leve && !alta.ok) activate(leve); }, { once: true });
+    leveEl.addEventListener('progress', () => {
+      let total = 0;
+      for (let i = 0; i < leveEl.buffered.length; i++) total += leveEl.buffered.end(i) - leveEl.buffered.start(i);
+      if (leveEl.duration && total >= leveEl.duration - 0.5) startAlta();
     });
+    leveEl.addEventListener('error', startAlta);
+    leveEl.preload = 'auto';
+    leveEl.src = SRC_LEVE;
+    leveEl.load();
+    // iPhone só carrega os quadros depois de um play; sem som, ele é permitido
+    const wake = () => {
+      if (!leve || leve.ok) return;
+      const p = leveEl.play();
+      if (p) p.then(() => leveEl.pause()).catch(() => {});
+    };
+    wake();
+    window.addEventListener('touchstart', wake, { once: true, passive: true });
+    window.addEventListener('touchend', wake, { once: true, passive: true });
 
-    function seek(t) {
-      if (!ready) return;
-      const clamped = Math.min(Math.max(t, 0), Math.max(duration - 0.05, 0));
-      if (seekBusy) { pendingTime = clamped; return; }
-      if (Math.abs(video.currentTime - clamped) < 0.01) return;
-      seekBusy = true;
-      video.currentTime = clamped;
+    /* Versão em alta */
+    function loadAlta() {
+      const useSrc = () => {
+        if (alta.ok) return;
+        video.preload = 'auto';
+        // se nem assim carregar, fica a foto, sem a bolinha girando para sempre
+        video.addEventListener('error', () => hero.classList.remove('loading'), { once: true });
+        video.src = SRC;
+        video.load();
+      };
+      const watchdog = setTimeout(() => { if (!leve || !leve.ok) useSrc(); }, 20000);
+
+      video.addEventListener('loadeddata', () => {
+        clearTimeout(watchdog);
+        if (alta.ok) return;
+        const reveal = () => {
+          video.classList.add('ready');
+          setTimeout(dropLeve, 900);
+        };
+        activate(alta);
+        if (video.seeking) video.addEventListener('seeked', reveal, { once: true }); else reveal();
+      });
+
+      fetch(SRC)
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then((b) => { if (!alta.ok) { video.src = URL.createObjectURL(b); video.load(); } })
+        .catch(() => { clearTimeout(watchdog); useSrc(); });
+    }
+
+    function dropLeve() {
+      if (!leve) return;
+      leve = null;
+      leveEl.remove();
+      leveEl.removeAttribute('src');
+      leveEl.load();
     }
 
     function progress() {
@@ -156,7 +227,12 @@
       shown += (target - shown) * (1 - Math.pow(1 - K, dt / 16.667));
       if (Math.abs(target - shown) < 0.002) shown = target;
       updateCaps(shown);
-      seek(shown);
+      if (leve) {
+        leve.seek(shown);
+        // parado no topo, a foto nítida continua na frente
+        if (leve.ok && shown > 0.04) leveEl.classList.add('ready');
+      }
+      alta.seek(shown);
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
